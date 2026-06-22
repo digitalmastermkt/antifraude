@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0F">
+<title>Antifraude · Agência no Bolso — Verifique se o número é oficial</title>
+<meta name="description" content="Golpistas estão se passando pela Agência no Bolso. Antes de responder qualquer mensagem, verifique aqui se o número de WhatsApp é realmente da nossa equipe.">
+<meta name="author" content="Agência no Bolso">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://antifraude.agencianobolso.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antifraude · Agência no Bolso">
+<meta property="og:description" content="Verifique se o número que te chamou no WhatsApp é realmente da Agência no Bolso. Não caia em golpe.">
+<meta property="og:url" content="https://antifraude.agencianobolso.com.br/">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --bg-0:#0A0A0F; --bg-1:#0F0F17; --bg-2:#15151F; --bg-3:#1C1C28;
+  --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.16);
+  --text-0:#FFFFFF; --text-1:#E7E7EC; --text-2:#AEAEBC; --text-3:#7A7A8C;
+  --cyan:#19D7FF; --cyan-soft:rgba(25,215,255,.12);
+  --purple:#B069F8; --purple-soft:rgba(176,105,248,.12);
+  --green:#34D399; --green-soft:rgba(52,211,153,.12); --green-strong:#25C08A;
+  --red:#FF6B6B; --red-soft:rgba(255,107,107,.12); --red-line:rgba(255,107,107,.32);
+  --gold:#FFC34A;
+  --grad:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 100%);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --radius:16px; --radius-lg:24px;
+  --container:980px;
+  --z-sticky:40; --z-toast:60;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font); background:var(--bg-0); color:var(--text-1);
+  line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{color:var(--text-0);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+p{text-wrap:pretty}
+strong{color:var(--text-0);font-weight:700}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 22px}
+section{padding:clamp(56px,9vw,104px) 0;position:relative}
+
+/* ambient */
+.glow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glow::before{content:"";position:absolute;top:-30%;left:50%;transform:translateX(-50%);
+  width:min(900px,120vw);height:560px;
+  background:radial-gradient(circle at 30% 30%,rgba(25,215,255,.16),transparent 60%),
+             radial-gradient(circle at 72% 38%,rgba(176,105,248,.18),transparent 62%);
+  filter:blur(8px);}
+.container,section>.container{position:relative;z-index:1}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:var(--z-sticky);
+  background:rgba(10,10,15,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.nav-in{max-width:var(--container);margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo img{height:30px;width:auto;display:block}
+.nav-badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green);
+  border:1px solid var(--green-soft);background:var(--green-soft);padding:6px 11px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+/* HERO */
+.hero{text-align:center;padding-top:clamp(48px,8vw,84px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;
+  letter-spacing:.08em;color:var(--red);text-transform:uppercase;
+  background:var(--red-soft);border:1px solid var(--red-line);padding:8px 15px;border-radius:999px;margin-bottom:26px}
+.hero h1{font-size:clamp(2.05rem,6.4vw,3.65rem);font-weight:900}
+.hero h1 .hl{color:var(--green)}
+.hero .lead{color:var(--text-2);font-size:clamp(1.04rem,2.4vw,1.22rem);max-width:640px;margin:22px auto 0}
+
+/* VERIFIER */
+.verifier{max-width:560px;margin:38px auto 0;background:var(--bg-1);
+  border:1px solid var(--border-strong);border-radius:var(--radius-lg);
+  padding:clamp(22px,4vw,32px);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.verifier h2{font-size:1.18rem;margin-bottom:6px}
+.verifier .sub{color:var(--text-2);font-size:.95rem;margin-bottom:20px}
+.vf-row{display:flex;gap:10px;flex-wrap:wrap}
+.vf-input{flex:1 1 200px;min-width:0;background:var(--bg-3);border:1px solid var(--border-strong);
+  color:var(--text-0);font-size:1.06rem;font-family:var(--mono);letter-spacing:.02em;
+  padding:15px 16px;border-radius:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.vf-input::placeholder{color:var(--text-3)}
+.vf-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+.vf-btn{flex:0 0 auto;background:var(--grad);color:#06060A;font-weight:800;font-size:1rem;
+  border-radius:12px;padding:15px 22px;cursor:pointer;transition:transform .15s,filter .2s;white-space:nowrap}
+.vf-btn:hover{filter:brightness(1.08)}.vf-btn:active{transform:scale(.97)}
+.vf-result{margin-top:18px;border-radius:12px;padding:16px 18px;
+  display:none;opacity:0;transform:translateY(-6px);
+  transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.vf-result.show{display:block;opacity:1;transform:translateY(0)}
+.vf-result.ok{background:var(--green-soft);border:1px solid rgba(52,211,153,.4)}
+.vf-result.bad{background:var(--red-soft);border:1px solid var(--red-line)}
+.vf-result.warn{background:rgba(255,195,74,.1);border:1px solid rgba(255,195,74,.34)}
+.vf-result .vr-title{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text-0);font-size:1.06rem}
+.vf-result.ok .vr-title{color:#7CF0C4}.vf-result.bad .vr-title{color:#FF9B9B}.vf-result.warn .vr-title{color:#FFD587}
+.vf-result p{color:var(--text-1);font-size:.95rem;margin-top:7px}
+.vf-result .vr-num{font-family:var(--mono);color:var(--text-0)}
+.vf-result .vr-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  background:var(--green-strong);color:#06120D;font-weight:800;padding:11px 17px;border-radius:10px;font-size:.94rem;cursor:pointer}
+.vf-note{margin-top:14px;font-size:.82rem;color:var(--text-3);font-family:var(--mono)}
+
+/* primary CTA */
+.cta-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--green-strong);color:#06120D;font-weight:800;font-size:1.05rem;
+  padding:16px 28px;border-radius:14px;cursor:pointer;transition:transform .15s,filter .2s;
+  box-shadow:0 12px 34px rgba(37,192,138,.28)}
+.cta-wa:hover{filter:brightness(1.06)}.cta-wa:active{transform:scale(.98)}
+.cta-wa svg{width:21px;height:21px}
+
+/* SECTION HEAD */
+.sh{max-width:660px;margin:0 auto clamp(34px,5vw,52px)}
+.sh.center{text-align:center}
+.sh h2{font-size:clamp(1.65rem,4.4vw,2.5rem)}
+.sh p{color:var(--text-2);margin-top:14px;font-size:1.06rem}
+
+/* OFFICIAL NUMBERS */
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.numcard{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.numcard:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.numcard .nc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.numcard .nc-role{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--text-3);text-transform:uppercase}
+.numcard .nc-verify{font-family:var(--mono);font-size:11px;color:var(--green);display:inline-flex;align-items:center;gap:6px}
+.numcard .nc-num{font-family:var(--mono);font-size:1.34rem;font-weight:600;color:var(--text-0);letter-spacing:.01em}
+.numcard .nc-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:2px;background:var(--bg-3);border:1px solid var(--border-strong);color:var(--text-0);
+  font-weight:700;font-size:.92rem;padding:11px 14px;border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.numcard .nc-go:hover{background:var(--green-soft);border-color:rgba(52,211,153,.4)}
+.numcard .nc-go svg{width:17px;height:17px}
+
+/* RED FLAGS / never-ask */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border-radius:var(--radius-lg);padding:clamp(22px,3.4vw,30px);border:1px solid var(--border)}
+.panel.bad{background:linear-gradient(180deg,rgba(255,107,107,.07),transparent);border-color:var(--red-line)}
+.panel.good{background:linear-gradient(180deg,rgba(52,211,153,.07),transparent);border-color:rgba(52,211,153,.3)}
+.panel h3{font-size:1.18rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel.bad h3{color:#FF9B9B}.panel.good h3{color:#7CF0C4}
+.lst{list-style:none;display:flex;flex-direction:column;gap:13px}
+.lst li{display:flex;gap:12px;align-items:flex-start;color:var(--text-1);font-size:.98rem}
+.lst li .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:1px}
+.panel.bad .ic{background:var(--red-soft);color:var(--red)}
+.panel.good .ic{background:var(--green-soft);color:var(--green)}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius);padding:24px 22px}
+.step .s-n{counter-increment:s;font-family:var(--mono);font-size:.92rem;color:var(--cyan);font-weight:600;margin-bottom:12px}
+.step .s-n::before{content:counter(s,decimal-leading-zero)}
+.step h3{font-size:1.08rem;margin-bottom:9px}
+.step p{color:var(--text-2);font-size:.95rem}
+
+/* CHANNELS */
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ch{display:flex;align-items:center;gap:13px;background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:16px 18px}
+.ch .ch-ic{flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:var(--bg-3);display:flex;align-items:center;justify-content:center}
+.ch .ch-ic svg{width:22px;height:22px}
+.ch .ch-t{font-weight:700;color:var(--text-0);font-size:.98rem}
+.ch .ch-s{font-family:var(--mono);font-size:.82rem;color:var(--green);margin-top:2px}
+
+/* FINAL CTA */
+.final{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(52,211,153,.1),transparent 62%)}
+.final h2{font-size:clamp(1.7rem,4.4vw,2.5rem)}
+.final p{color:var(--text-2);max-width:560px;margin:16px auto 30px;font-size:1.08rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:var(--bg-1);padding:44px 0 56px;color:var(--text-3)}
+footer .f-logo img{height:26px;opacity:.9;margin-bottom:18px}
+footer p{font-size:.88rem;line-height:1.7;color:var(--text-3)}
+footer .f-legal{font-family:var(--mono);font-size:.78rem;margin-top:14px;color:var(--text-3)}
+footer a{color:var(--text-2);border-bottom:1px solid var(--border-strong)}
+
+/* sticky mobile bar */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-sticky);
+  display:none;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(10,10,15,.92);backdrop-filter:blur(14px);border-top:1px solid var(--border)}
+.sticky-bar .cta-wa{width:100%;font-size:1rem;padding:15px 20px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:88px;z-index:var(--z-toast);
+  background:var(--bg-3);border:1px solid var(--border-strong);color:var(--text-0);
+  padding:12px 18px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;
+  transform:translate(-50%,20px);
+  transition:opacity .25s,transform .25s;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .vf-btn{flex:1 1 100%}
+  .sticky-bar{display:block}
+  body{padding-bottom:74px}
+  .toast{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .vf-result{transition:opacity .01s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="https://agencianobolso.com.br" class="nav-logo" aria-label="Agência no Bolso">
+      <img src="logo-horizontal-ondark.png" alt="Agência no Bolso" width="240" height="50">
+    </a>
+    <span class="nav-badge"><span class="dot"></span>Canal oficial verificado</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="glow"></div>
+  <div class="container">
+    <span class="kicker">⚠ Alerta antifraude</span>
+    <h1>Recebeu uma mensagem no nosso nome?<br><span class="hl">Confira se o número é oficial.</span></h1>
+    <p class="lead">Estão criando perfis e números falsos se passando pela Agência no Bolso para aplicar golpes. Antes de responder ou pagar qualquer coisa, cole o número aqui embaixo e veja na hora se ele é mesmo da nossa equipe.</p>
+
+    <!-- VERIFIER -->
+    <div class="verifier" id="verifier">
+      <h2>Verificador de número oficial</h2>
+      <p class="sub">Digite o número de WhatsApp que te chamou (com DDD).</p>
+      <form class="vf-row" id="vf-form" autocomplete="off">
+        <input class="vf-input" id="vf-input" inputmode="tel" type="tel"
+               placeholder="(86) 9 9999-9999" aria-label="Número de WhatsApp para verificar">
+        <button class="vf-btn" type="submit">Verificar agora</button>
+      </form>
+      <div class="vf-result" id="vf-result" role="status" aria-live="polite"></div>
+      <p class="vf-note">Sua consulta é local: nada é enviado ou armazenado.</p>
+    </div>
+  </div>
+</header>
+
+<!-- OFFICIAL NUMBERS -->
+<section id="numeros">
+  <div class="container">
+    <div class="sh center">
+      <h2>Nossos números oficiais</h2>
+      <p>Esses são os únicos WhatsApp da Agência no Bolso. Se o número não estiver nesta lista, não é a gente.</p>
+    </div>
+    <div class="numbers" id="numbers-grid"><!-- preenchido via JS --></div>
+  </div>
+</section>
+
+<!-- RED FLAGS vs SAFE -->
+<section id="sinais" style="background:var(--bg-1)">
+  <div class="container">
+    <div class="sh center">
+      <h2>Como reconhecer um golpe</h2>
+      <p>Golpista tem pressa e pede coisa que a gente nunca pede. Na dúvida, pare e confira aqui.</p>
+    </div>
+    <div class="split">
+      <div class="panel bad">
+        <h3><span>🚩</span> Sinais de golpe</h3>
+        <ul class="lst">
+          <li><span class="ic">✕</span><span>Cobra um <strong>PIX urgente</strong> para liberar acesso, brinde, prêmio ou "taxa".</span></li>
+          <li><span class="ic">✕</span><span>Manda PIX para <strong>CPF de pessoa física</strong> ou conta que não seja o CNPJ SRJ - Batista &amp; Visgueira.</span></li>
+          <li><span class="ic">✕</span><span>Pede seu <strong>código do WhatsApp</strong>, senha ou código do banco.</span></li>
+          <li><span class="ic">✕</span><span>Usa número que <strong>não está</strong> na nossa lista oficial acima.</span></li>
+          <li><span class="ic">✕</span><span>Pressiona com "<strong>só hoje</strong>", "última vaga", "responde rápido senão perde".</span></li>
+        </ul>
+      </div>
+      <div class="panel good">
+        <h3><span>✅</span> Como a gente age</h3>
+        <ul class="lst">
+          <li><span class="ic">✓</span><span>Pagamento sempre por <strong>link oficial de checkout</strong>, nunca PIX para pessoa física.</span></li>
+          <li><span class="ic">✓</span><span>A nota sai no <strong>CNPJ 12.472.917/0001-78</strong> (SRJ - Batista &amp; Visgueira).</span></li>
+          <li><span class="ic">✓</span><span>Nunca pedimos <strong>senha, código ou PIN</strong> de banco ou WhatsApp.</span></li>
+          <li><span class="ic">✓</span><span>Só falamos pelos <strong>números desta página</strong> e pelos canais oficiais.</span></li>
+          <li><span class="ic">✓</span><span>Você decide no seu tempo. <strong>A gente não pressiona.</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="passos">
+  <div class="container">
+    <div class="sh center">
+      <h2>Recebeu de um número suspeito?</h2>
+      <p>Três passos simples para não cair em golpe.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="s-n"></div>
+        <h3>Não pague e não passe códigos</h3>
+        <p>Nenhum pagamento, senha ou código antes de confirmar. Golpe vive da pressa, então respire.</p>
+      </div>
+      <div class="step">
+        <div class="s-n"></div>
+        <h3>Confira o número aqui</h3>
+        <p>Cole o número no verificador no topo. Se não der "oficial", desconfie na hora.</p>
+      </div>
+      <div class="step">
+        <div class="s-n"></div>
+        <h3>Fale com a gente pelo canal oficial</h3>
+        <p>Na dúvida, chame um dos números desta página. A gente confirma se a mensagem é mesmo nossa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section id="canais" style="background:var(--bg-1)">
+  <div class="container">
+    <div class="sh center">
+      <h2>Canais oficiais</h2>
+      <p>Fora estes, qualquer outro perfil ou número usando nosso nome é falso.</p>
+    </div>
+    <div class="channels">
+      <a class="ch" href="https://agencianobolso.com.br" target="_blank" rel="noopener">
+        <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19D7FF" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span><span class="ch-t">agencianobolso.com.br</span><span class="ch-s">site oficial</span></span>
+      </a>
+      <a class="ch" href="https://instagram.com/digitalmastermkt" target="_blank" rel="noopener">
+        <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#B069F8" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="#B069F8" stroke="none"/></svg></span>
+        <span><span class="ch-t">@digitalmastermkt</span><span class="ch-s">instagram oficial</span></span>
+      </a>
+      <a class="ch" href="#numeros">
+        <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <span><span class="ch-t">6 números oficiais</span><span class="ch-s">lista verificada acima</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="falar">
+  <div class="glow"></div>
+  <div class="container">
+    <h2>Ainda na dúvida? Fale direto com a gente.</h2>
+    <p>Te conectamos com um atendente real da Agência no Bolso por um número oficial e verificado. Sem pressa, sem cobrança escondida.</p>
+    <button class="cta-wa" data-wa="Quero confirmar se uma mensagem que recebi é mesmo da Agência no Bolso.">
+      <svg viewBox="0 0 24 24" fill="#06120D"><path d="M.06 24l1.68-6.13A11.86 11.86 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.69-1.45L.06 24zM6.6 20.2c1.67.99 3.27 1.58 5.46 1.58 5.45 0 9.88-4.43 9.88-9.87 0-5.45-4.43-9.88-9.88-9.88S2.18 6.46 2.18 11.9c0 2.3.67 4.02 1.8 5.82l-.99 3.6 3.61-1.12zm11.36-5.38c-.07-.12-.27-.2-.56-.34-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.19-.24-.57-.48-.49-.66-.5l-.56-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41z"/></svg>
+      Falar com a Agência no Bolso
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-logo"><img src="logo-horizontal-ondark.png" alt="Agência no Bolso" width="220" height="46"></div>
+    <p>Esta é a página oficial antifraude da Agência no Bolso. Qualquer número ou perfil fora desta lista usando nosso nome é falso. Se você foi abordado por um número suspeito, não pague nada e confirme conosco por um canal oficial.</p>
+    <p class="f-legal">SRJ - BATISTA &amp; VISGUEIRA LTDA · CNPJ 12.472.917/0001-78 · Castelo do Piauí — PI<br>© <span id="yr"></span> Agência no Bolso · Digital Master. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE -->
+<div class="sticky-bar">
+  <button class="cta-wa" data-wa="Quero confirmar se uma mensagem que recebi é mesmo da Agência no Bolso.">
+    <svg viewBox="0 0 24 24" fill="#06120D"><path d="M.06 24l1.68-6.13A11.86 11.86 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.69-1.45L.06 24zM6.6 20.2c1.67.99 3.27 1.58 5.46 1.58 5.45 0 9.88-4.43 9.88-9.87 0-5.45-4.43-9.88-9.88-9.88S2.18 6.46 2.18 11.9c0 2.3.67 4.02 1.8 5.82l-.99 3.6 3.61-1.12z"/></svg>
+    Falar com a Agência no Bolso
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================================================
+   NÚMEROS OFICIAIS — rodízio para distribuir leads entre atendentes.
+   Edite apenas este array (DDI 55 + DDD + número, só dígitos).
+   ================================================================= */
+const NUMEROS_OFICIAIS = [
+  "5586994748499",
+  "5586981141438",
+  "5586998046242",
+  "5586999656509",
+  "5586988894262",
+  "5586998592280"
+];
+
+const MSG_PADRAO = "Quero saber sobre o Antifraude da Agência no Bolso.";
+
+/* sorteia 1 dos números a cada clique (rodízio aleatório) */
+function numeroSorteado(){
+  return NUMEROS_OFICIAIS[Math.floor(Math.random() * NUMEROS_OFICIAIS.length)];
+}
+function abrirWhatsApp(msg){
+  const n = numeroSorteado();
+  const txt = encodeURIComponent(msg || MSG_PADRAO);
+  window.open(`https://wa.me/${n}?text=${txt}`, "_blank", "noopener");
+}
+/* formata número em (DD) 9 9999-9999. Aceita com ou sem DDI 55. */
+function formataExibicao(n){
+  let d = (n||"").replace(/\D/g,"");
+  if(d.startsWith("55") && d.length >= 12) d = d.slice(2); // tira DDI
+  const ddd = d.slice(0,2), resto = d.slice(2);
+  if(resto.length === 9){
+    return `(${ddd}) ${resto[0]} ${resto.slice(1,5)}-${resto.slice(5)}`;
+  }
+  if(resto.length === 8){
+    return `(${ddd}) ${resto.slice(0,4)}-${resto.slice(4)}`;
+  }
+  return `(${ddd}) ${resto}`;
+}
+
+/* ---- monta cards de números oficiais ---- */
+(function(){
+  const grid = document.getElementById("numbers-grid");
+  NUMEROS_OFICIAIS.forEach((n,i)=>{
+    const card = document.createElement("div");
+    card.className = "numcard";
+    card.innerHTML = `
+      <div class="nc-top">
+        <span class="nc-role">Atendimento ${String(i+1).padStart(2,'0')}</span>
+        <span class="nc-verify">✓ oficial</span>
+      </div>
+      <div class="nc-num">${formataExibicao(n)}</div>
+      <button class="nc-go" type="button" aria-label="Falar neste número oficial">
+        <svg viewBox="0 0 24 24" fill="#34D399"><path d="M.06 24l1.68-6.13A11.86 11.86 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.69-1.45L.06 24zM6.6 20.2c1.67.99 3.27 1.58 5.46 1.58 5.45 0 9.88-4.43 9.88-9.87 0-5.45-4.43-9.88-9.88-9.88S2.18 6.46 2.18 11.9c0 2.3.67 4.02 1.8 5.82l-.99 3.6 3.61-1.12z"/></svg>
+        Falar neste número
+      </button>`;
+    card.querySelector(".nc-go").addEventListener("click", ()=>{
+      const txt = encodeURIComponent(MSG_PADRAO);
+      window.open(`https://wa.me/${n}?text=${txt}`, "_blank", "noopener");
+    });
+    grid.appendChild(card);
+  });
+})();
+
+/* ---- verificador ---- */
+const form = document.getElementById("vf-form");
+const input = document.getElementById("vf-input");
+const result = document.getElementById("vf-result");
+
+function soDigitos(s){ return (s||"").replace(/\D/g,""); }
+/* normaliza vários formatos pra DDI 55 + DDD + número de 8/9 dígitos */
+function normaliza(raw){
+  let d = soDigitos(raw);
+  if(d.startsWith("55") && d.length >= 12) d = d.slice(2); // tira DDI
+  if(d.startsWith("0")) d = d.replace(/^0+/, "");
+  return d; // esperado: DDD + 8/9 dígitos
+}
+/* compara ignorando o 9º dígito (alguns salvam sem o 9) */
+function bate(local, oficial){
+  const o = oficial.slice(2); // tira 55
+  if(local === o) return true;
+  // remove 9º dígito de ambos p/ comparar
+  const semNono = x => x.length === 11 ? x.slice(0,2)+x.slice(3) : x;
+  return semNono(local) === semNono(o);
+}
+
+/* exibe o painel com fade/slide (sem animar layout) */
+function mostraResultado(estado, html){
+  result.className = "vf-result " + estado;     // estado: ok|bad|warn (ainda sem .show)
+  result.innerHTML = html;
+  requestAnimationFrame(()=> requestAnimationFrame(()=> result.classList.add("show")));
+}
+
+form.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const raw = input.value.trim();
+  const local = normaliza(raw);
+
+  if(local.length < 10){
+    mostraResultado("warn", `
+      <div class="vr-title"><span>↪</span> Número incompleto</div>
+      <p>Digite o número com DDD, por exemplo <span class="vr-num">(86) 9 9999-9999</span>.</p>`);
+    return;
+  }
+
+  const match = NUMEROS_OFICIAIS.find(o => bate(local, o));
+  if(match){
+    mostraResultado("ok", `
+      <div class="vr-title"><span>✅</span> É um número oficial</div>
+      <p>O <span class="vr-num">${formataExibicao(match)}</span> é mesmo da Agência no Bolso. Pode falar com tranquilidade, mas nunca faça PIX para pessoa física.</p>
+      <span class="vr-cta" role="button" tabindex="0" id="vr-go">Falar neste número →</span>`);
+    const open = ()=>{ window.open(`https://wa.me/${match}?text=${encodeURIComponent(MSG_PADRAO)}`,"_blank","noopener"); };
+    ligaCta(open);
+  } else {
+    mostraResultado("bad", `
+      <div class="vr-title"><span>⚠</span> Esse número NÃO é oficial</div>
+      <p>O <span class="vr-num">${formataExibicao(local.slice(0,11))}</span> não está na nossa lista. <strong>Não pague nada e não passe códigos.</strong> Fale com a gente por um número oficial abaixo.</p>
+      <span class="vr-cta" role="button" tabindex="0" id="vr-go">Falar com um número oficial →</span>`);
+    const open = ()=> abrirWhatsApp("Recebi mensagem de um número que NÃO está na lista oficial. Quero confirmar com vocês.");
+    ligaCta(open);
+  }
+});
+
+/* liga o botão dentro do resultado (clique + teclado) */
+function ligaCta(open){
+  const go = document.getElementById("vr-go");
+  if(!go) return;
+  go.addEventListener("click", open);
+  go.addEventListener("keydown", ev=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); open(); }});
+}
+
+/* máscara leve no input */
+input.addEventListener("input", ()=>{
+  let d = soDigitos(input.value).slice(0,13);
+  if(d.startsWith("55") && d.length>11) d = d.slice(2);
+  let out = d;
+  if(d.length>0) out = "(" + d.slice(0,2);
+  if(d.length>=3) out += ") " + d.slice(2,3) + (d.length>3?" ":"");
+  if(d.length>3) out += d.slice(3,7);
+  if(d.length>7) out += "-" + d.slice(7,11);
+  input.value = out;
+});
+
+/* CTAs de WhatsApp com rodízio */
+document.querySelectorAll("[data-wa]").forEach(btn=>{
+  btn.addEventListener("click", ()=> abrirWhatsApp(btn.getAttribute("data-wa")));
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
